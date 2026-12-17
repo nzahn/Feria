@@ -72,11 +72,22 @@ jobs:
       - name: Build native installer
         run: ./gradlew ${{ matrix.gradle_task }} --no-daemon
 
+      - name: Rename installer with platform suffix
+        shell: bash
+        run: |
+          mkdir -p release-files
+          for f in ${{ matrix.artifact_path }}; do
+            base=$(basename "$f")
+            ext="${base##*.}"
+            stem="${base%.*}"
+            cp "$f" "release-files/${stem}-${{ matrix.name }}.${ext}"
+          done
+
       - name: Upload installer artifact
         uses: actions/upload-artifact@v4
         with:
           name: Feria-${{ matrix.name }}
-          path: ${{ matrix.artifact_path }}
+          path: release-files/*
           if-no-files-found: error
 
   release:
@@ -90,6 +101,7 @@ jobs:
       - name: Download all installer artifacts
         uses: actions/download-artifact@v4
         with:
+          pattern: Feria-*
           path: dist
           merge-multiple: true
 

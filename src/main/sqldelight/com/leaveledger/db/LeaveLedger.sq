@@ -1,0 +1,222 @@
+CREATE TABLE employees (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    employee_number TEXT NOT NULL DEFAULT '',
+    first_name TEXT NOT NULL,
+    last_name TEXT NOT NULL,
+    department TEXT NOT NULL DEFAULT '',
+    role TEXT NOT NULL DEFAULT '',
+    email TEXT NOT NULL DEFAULT '',
+    work_days_mask INTEGER NOT NULL DEFAULT 31,
+    weekly_hours_minutes INTEGER,
+    holiday_region TEXT NOT NULL DEFAULT 'DE',
+    hire_date TEXT NOT NULL,
+    exit_date TEXT,
+    is_active INTEGER NOT NULL DEFAULT 1,
+    notes TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);
+
+CREATE TABLE entitlements (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    employee_id INTEGER NOT NULL REFERENCES employees(id) ON DELETE CASCADE,
+    year INTEGER NOT NULL,
+    base_days_tenths INTEGER NOT NULL DEFAULT 300,
+    carryover_days_tenths INTEGER NOT NULL DEFAULT 0,
+    carryover_expires_on TEXT,
+    adjustment_days_tenths INTEGER NOT NULL DEFAULT 0,
+    notes TEXT NOT NULL DEFAULT '',
+    UNIQUE(employee_id, year)
+);
+
+CREATE TABLE absences (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    employee_id INTEGER NOT NULL REFERENCES employees(id) ON DELETE CASCADE,
+    type TEXT NOT NULL,
+    status TEXT NOT NULL,
+    start_date TEXT NOT NULL,
+    end_date TEXT NOT NULL,
+    start_half_day INTEGER NOT NULL DEFAULT 0,
+    end_half_day INTEGER NOT NULL DEFAULT 0,
+    certificate_received INTEGER NOT NULL DEFAULT 0,
+    notes TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    deputy_employee_id INTEGER REFERENCES employees(id) ON DELETE SET NULL
+);
+
+CREATE TABLE blackout_periods (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    department TEXT,
+    start_date TEXT NOT NULL,
+    end_date TEXT NOT NULL,
+    notes TEXT NOT NULL DEFAULT ''
+);
+
+CREATE TABLE holidays (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    date TEXT NOT NULL,
+    name TEXT NOT NULL,
+    region_code TEXT NOT NULL DEFAULT 'DE',
+    is_half_day INTEGER NOT NULL DEFAULT 0,
+    UNIQUE(date, region_code, name)
+);
+
+CREATE TABLE app_settings (
+    key TEXT NOT NULL PRIMARY KEY,
+    value TEXT NOT NULL
+);
+
+CREATE TABLE audit_log (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    entity_type TEXT NOT NULL,
+    entity_id INTEGER,
+    action TEXT NOT NULL,
+    summary TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+
+CREATE INDEX idx_absences_employee_dates ON absences(employee_id, start_date, end_date);
+CREATE INDEX idx_absences_dates ON absences(start_date, end_date);
+CREATE INDEX idx_holidays_region_date ON holidays(region_code, date);
+CREATE INDEX idx_entitlements_year ON entitlements(year);
+CREATE INDEX idx_blackout_dates ON blackout_periods(start_date, end_date);
+
+-- Employees
+selectAllEmployees:
+SELECT * FROM employees ORDER BY last_name COLLATE NOCASE ASC, first_name COLLATE NOCASE ASC;
+
+selectEmployeeById:
+SELECT * FROM employees WHERE id = ?;
+
+insertEmployee:
+INSERT INTO employees (
+    employee_number, first_name, last_name, department, role, email,
+    work_days_mask, weekly_hours_minutes, holiday_region, hire_date, exit_date,
+    is_active, notes, created_at, updated_at
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+lastInsertRowId:
+SELECT last_insert_rowid();
+
+updateEmployee:
+UPDATE employees SET
+    employee_number = ?,
+    first_name = ?,
+    last_name = ?,
+    department = ?,
+    role = ?,
+    email = ?,
+    work_days_mask = ?,
+    weekly_hours_minutes = ?,
+    holiday_region = ?,
+    hire_date = ?,
+    exit_date = ?,
+    is_active = ?,
+    notes = ?,
+    updated_at = ?
+WHERE id = ?;
+
+setEmployeeActive:
+UPDATE employees SET is_active = ?, updated_at = ? WHERE id = ?;
+
+-- Entitlements
+selectAllEntitlements:
+SELECT * FROM entitlements ORDER BY year DESC, employee_id ASC;
+
+selectEntitlementsForYear:
+SELECT * FROM entitlements WHERE year = ?;
+
+selectEntitlementsForEmployee:
+SELECT * FROM entitlements WHERE employee_id = ? ORDER BY year DESC;
+
+upsertEntitlement:
+INSERT INTO entitlements (
+    employee_id, year, base_days_tenths, carryover_days_tenths,
+    carryover_expires_on, adjustment_days_tenths, notes
+) VALUES (?, ?, ?, ?, ?, ?, ?)
+ON CONFLICT(employee_id, year) DO UPDATE SET
+    base_days_tenths = excluded.base_days_tenths,
+    carryover_days_tenths = excluded.carryover_days_tenths,
+    carryover_expires_on = excluded.carryover_expires_on,
+    adjustment_days_tenths = excluded.adjustment_days_tenths,
+    notes = excluded.notes;
+
+-- Absences
+selectAllAbsences:
+SELECT * FROM absences ORDER BY start_date DESC, id DESC;
+
+selectAbsencesForEmployee:
+SELECT * FROM absences WHERE employee_id = ? ORDER BY start_date DESC, id DESC;
+
+selectAbsencesOverlappingRange:
+SELECT * FROM absences WHERE end_date >= ? AND start_date <= ? ORDER BY start_date ASC, id ASC;
+
+insertAbsence:
+INSERT INTO absences (
+    employee_id, type, status, start_date, end_date,
+    start_half_day, end_half_day, certificate_received, deputy_employee_id, notes, created_at, updated_at
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+updateAbsence:
+UPDATE absences SET
+    employee_id = ?,
+    type = ?,
+    status = ?,
+    start_date = ?,
+    end_date = ?,
+    start_half_day = ?,
+    end_half_day = ?,
+    certificate_received = ?,
+    deputy_employee_id = ?,
+    notes = ?,
+    updated_at = ?
+WHERE id = ?;
+
+updateAbsenceStatus:
+UPDATE absences SET status = ?, updated_at = ? WHERE id = ?;
+
+deleteAbsence:
+DELETE FROM absences WHERE id = ?;
+
+-- Holidays
+selectAllHolidays:
+SELECT * FROM holidays ORDER BY date ASC, region_code ASC, name ASC;
+
+selectHolidaysForYear:
+SELECT * FROM holidays WHERE substr(date, 1, 4) = ? ORDER BY date ASC, region_code ASC, name ASC;
+
+insertOrReplaceHoliday:
+INSERT OR REPLACE INTO holidays (date, name, region_code, is_half_day)
+VALUES (?, ?, ?, ?);
+
+deleteHoliday:
+DELETE FROM holidays WHERE id = ?;
+
+-- Settings
+selectAllSettings:
+SELECT * FROM app_settings;
+
+upsertSetting:
+INSERT INTO app_settings (key, value) VALUES (?, ?)
+ON CONFLICT(key) DO UPDATE SET value = excluded.value;
+
+-- Audit log
+insertAuditLog:
+INSERT INTO audit_log (entity_type, entity_id, action, summary, created_at)
+VALUES (?, ?, ?, ?, ?);
+
+selectRecentAuditLog:
+SELECT * FROM audit_log ORDER BY id DESC LIMIT ?;
+
+-- Blackout periods (Urlaubssperren)
+selectAllBlackoutPeriods:
+SELECT * FROM blackout_periods ORDER BY start_date ASC, name ASC;
+
+insertBlackoutPeriod:
+INSERT INTO blackout_periods (name, department, start_date, end_date, notes)
+VALUES (?, ?, ?, ?, ?);
+
+deleteBlackoutPeriod:
+DELETE FROM blackout_periods WHERE id = ?;

@@ -1,0 +1,12 @@
+ALTER TABLE absences ADD COLUMN deputy_employee_id INTEGER REFERENCES employees(id) ON DELETE SET NULL;
+
+CREATE TABLE blackout_periods (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    department TEXT,
+    start_date TEXT NOT NULL,
+    end_date TEXT NOT NULL,
+    notes TEXT NOT NULL DEFAULT ''
+);
+
+CREATE INDEX idx_blackout_dates ON blackout_periods(start_date, end_date);

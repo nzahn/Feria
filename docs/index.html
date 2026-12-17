@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feria — Lokale Urlaubs- &amp; Abwesenheitsverwaltung</title>
+  <meta name="description" content="Kostenlose, lokale Desktop-App für Urlaubs-, Krankheits- und Abwesenheitsverwaltung nach deutschem Arbeitsrecht (BUrlG &amp; EFZG) für Windows und macOS." />
+  <link rel="icon" type="image/png" href="app-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <img src="app-icon.png" alt="Feria Icon" />
+        <span>Feria</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#funktionen">Funktionen</a>
+        <a href="#arbeitsrecht">Arbeitsrecht</a>
+        <a href="#exporte">Exporte &amp; DATEV</a>
+        <a href="#shortcuts">Tastenkürzel</a>
+        <a href="https://github.com/nzahn/Feria/wiki" target="_blank" rel="noopener">Wiki</a>
+        <a href="https://github.com/nzahn/Feria" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <img class="hero-icon" src="app-icon.png" alt="Feria App Icon" />
+      <div><span class="badge">100 % Lokal · Offline · Windows &amp; macOS</span></div>
+      <h1>Urlaubs- &amp; Abwesenheitsverwaltung ohne Excel-Chaos.</h1>
+      <p>
+        <strong>Feria</strong> ersetzt fehleranfällige Urlaubs-Excels in Handwerks-, Lager- und KMU-Betrieben.
+        Mit modernem Fluent Design 2, deutschem Arbeitsrecht (BUrlG &amp; EFZG), DATEV-Export und sicherer lokaler SQLite-Datenbank.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/nzahn/Feria/releases/latest">Herunterladen (Windows &amp; macOS)</a>
+        <a class="btn" href="https://github.com/nzahn/Feria/wiki">Dokumentation / Wiki</a>
+        <a class="btn" href="https://github.com/nzahn/Feria">Quellcode auf GitHub</a>
+      </div>
+    </section>
+
+    <section id="funktionen">
+      <h2 class="section-title">Gemacht für den echten Betriebsalltag</h2>
+      <p class="section-sub">Kein Abo, keine Cloud, kein Server — einfach installieren und loslegen.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Team-Kalender-Matrix</h3>
+          <p>Monats-, Quartals- und Jahresansicht mit fixierten Namensspalten, Brückentagen, Wochenenden, Feiertagen, Urlaubssperren, Drag-to-Select und Rechtsklick-Menü.</p>
+        </div>
+        <div class="card">
+          <h3>Präzise Arbeitstage-Berechnung</h3>
+          <p>Berücksichtigt individuelle Arbeitswochen (Teilzeit, 4-Tage- oder 6-Tage-Woche), regionale Feiertage, Halbtage (24.12. / 31.12.) und automatische Jahreswechsel-Aufteilung.</p>
+        </div>
+        <div class="card">
+          <h3>Stellvertretung &amp; Urlaubssperren</h3>
+          <p>Optionale Vertretungsregelung mit automatischer Konfliktwarnung sowie firmen- oder abteilungsweite Urlaubssperren (z. B. Inventur, Hochsaison).</p>
+        </div>
+        <div class="card">
+          <h3>Wiederkehrende Termine &amp; Betriebsferien</h3>
+          <p>Legen Sie Berufsschultage für Azubis wöchentlich oder zweiwöchentlich an — oder buchen Sie Betriebsferien mit einem Klick fürs ganze Team.</p>
+        </div>
+        <div class="card">
+          <h3>Sichere lokale SQLite-Datenbank</h3>
+          <p>WAL-Modus, konsistente Online-Backups (<code>VACUUM INTO</code>), Integritätsprüfung vor Wiederherstellung, Auto-Backup beim Beenden und Cloud-Ordner-Warnung.</p>
+        </div>
+        <div class="card">
+          <h3>Vollständiges Änderungsprotokoll</h3>
+          <p>Jede Anlage, Änderung, Genehmigung und Stornierung wird lokal im durchsuchbaren Protokoll nachvollziehbar dokumentiert.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="arbeitsrecht">
+      <h2 class="section-title">Deutsches Arbeitsrecht integriert</h2>
+      <p class="section-sub">Praxisgerechte Prüfungen und Hinweise nach BUrlG und EFZG — jederzeit manuell anpassbar.</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Bundesurlaubsgesetz (BUrlG)</h3>
+          <ul>
+            <li><strong>Alle 16 Bundesländer:</strong> Gesetzliche Feiertage inkl. Buß- und Bettag (SN), Weltkindertag (TH), Frauentag (BE/MV) usw.</li>
+            <li><strong>§ 3 BUrlG Mindesturlaub:</strong> Automatische Warnung bei Unterschreitung (20 Tage bei 5-Tage-Woche, 24 bei 6-Tage-Woche, anteilig bei Teilzeit).</li>
+            <li><strong>§ 5 Abs. 1 &amp; 2 BUrlG:</strong> Zwölftelung nach vollen Monaten inkl. Aufrundung ab 0,5 Tagen.</li>
+            <li><strong>§ 7 Abs. 3 BUrlG:</strong> Übertrags-Assistent, Verfallswarnung (31.03.) &amp; fertiger <strong>Resturlaubs-Hinweisbrief (PDF)</strong>.</li>
+            <li><strong>§ 9 BUrlG Krankheit im Urlaub:</strong> Splittet Urlaub bei ärztlichem Attest (AU) automatisch und schreibt Urlaubstage gut.</li>
+            <li><strong>Teilzeitwechsel (EuGH/BAG):</strong> Etappenberechnung bei unterjährigem Wechsel der Wochenarbeitstage.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Entgeltfortzahlung &amp; Fürsorge (EFZG / SGB IX)</h3>
+          <ul>
+            <li><strong>§ 5 Abs. 1 EFZG:</strong> Automatischer Hinweis im Dashboard, wenn bei mehr als 3 Krankheitstagen noch kein AU-Nachweis markiert ist.</li>
+            <li><strong>§ 3 EFZG 6-Wochen-Grenze:</strong> Frühwarnung bei zusammenhängenden Krankheiten ab 35 Kalendertagen (Lohnfortzahlung / Krankengeld).</li>
+            <li><strong>§ 167 Abs. 2 SGB IX (BEM):</strong> Hinweis auf Betriebliches Eingliederungsmanagement ab 42 Krankheits-Kalendertagen im Jahr.</li>
+            <li><strong>Datenschutzfreundlich:</strong> Nur AU-Status (Ja/Nein) — keine medizinischen Diagnosen in der Datenbank.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="exporte">
+      <h2 class="section-title">Exporte, Steuerbüro &amp; Excel-Migration</h2>
+      <p class="section-sub">Nahtlose Übergabe an Buchhaltung, Steuerberater und Kalender-Apps.</p>
+      <div class="card">
+        <p>Mit dem integrierten <strong>Excel-Import-Assistenten</strong> (inkl. speicherbarer Spalten-Vorlagen und Testlauf) übernehmen Sie bestehende Tabellen in wenigen Minuten. Für den laufenden Betrieb stehen fertige Exporte bereit:</p>
+        <div class="pill-list">
+          <span class="pill">DATEV / Steuerbüro CSV</span>
+          <span class="pill">Urlaubsrückstellungen HGB (.xlsx)</span>
+          <span class="pill">Monatsmatrix (.xlsx)</span>
+          <span class="pill">Jahresübersicht (.xlsx)</span>
+          <span class="pill">Mitarbeiternachweis (PDF &amp; Excel)</span>
+          <span class="pill">§ 7 BUrlG Hinweisbrief (PDF)</span>
+          <span class="pill">Outlook / Apple Kalender (.ics)</span>
+          <span class="pill">Rohdaten-CSV</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="shortcuts">
+      <h2 class="section-title">Schnelle Bedienung mit Maus &amp; Tastatur</h2>
+      <p class="section-sub">Optimiert für Windows (<kbd>Strg</kbd>) und macOS (<kbd>⌘</kbd>).</p>
+      <table>
+        <thead>
+          <tr><th>Kürzel</th><th>Funktion</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><kbd>Strg + 1..6</kbd></td><td>Direkter Wechsel zwischen Übersicht, Matrix, Abwesenheiten, Mitarbeitende, Feiertage und Berichte</td></tr>
+          <tr><td><kbd>Strg + ,</kbd></td><td>Einstellungen öffnen</td></tr>
+          <tr><td><kbd>Strg + N</kbd></td><td>Neue Abwesenheit (bzw. neue Person unter Mitarbeitende)</td></tr>
+          <tr><td><kbd>Strg + F</kbd> / <kbd>Strg + K</kbd></td><td>Suchfeld fokussieren</td></tr>
+          <tr><td><kbd>Strg + T</kbd></td><td>In der Matrix direkt zu Heute springen</td></tr>
+          <tr><td><kbd>Alt + ←</kbd> / <kbd>Alt + →</kbd></td><td>Monat / Quartal in der Matrix blättern</td></tr>
+          <tr><td><kbd>Strg + S</kbd></td><td>Datenbank sichern (<code>VACUUM INTO</code>)</td></tr>
+          <tr><td><kbd>F5</kbd> / <kbd>F1</kbd></td><td>Ansicht aktualisieren / Tastenkürzel-Übersicht anzeigen</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>Feria</strong> · Open Source · Entwickelt mit Kotlin, Compose Multiplatform, Compose Fluent UI &amp; SQLDelight ·
+      <a href="https://github.com/nzahn/Feria">GitHub</a> ·
+      <a href="https://github.com/nzahn/Feria/wiki">Wiki</a>
+    </div>
+  </footer>
+</body>
+</html>

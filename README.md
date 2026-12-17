@@ -4,6 +4,8 @@
 
 Alle Daten werden **100 % lokal** in einer einzelnen SQLite-Datenbank gespeichert — keine Cloud, kein Server, keine Telemetrie.
 
+**Projektseite:** [nzahn.github.io/Feria](https://nzahn.github.io/Feria/) · **Dokumentation:** [GitHub Wiki](https://github.com/nzahn/Feria/wiki) · **Downloads:** [Releases](https://github.com/nzahn/Feria/releases/latest)
+
 ---
 
 ## Funktionsumfang
